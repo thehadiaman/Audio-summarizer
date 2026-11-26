@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: the launcher's speech bubble, scaled to 24dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:pivotX="54"
+        android:pivotY="56"
+        android:scaleX="1.8"
+        android:scaleY="1.8">
+        <path
+            android:fillColor="#FFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M40,32 H68 A10,10 0 0 1 78,42 V60 A10,10 0 0 1 68,70 H52 L39,80 L41,70 H40 A10,10 0 0 1 30,60 V42 A10,10 0 0 1 40,32 Z
+                M40,42 H68 A2,2 0 0 1 68,46 H40 A2,2 0 0 1 40,42 Z
+                M40,49 H68 A2,2 0 0 1 68,53 H40 A2,2 0 0 1 40,49 Z
+                M40,56 H56 A2,2 0 0 1 56,60 H40 A2,2 0 0 1 40,56 Z" />
+    </group>
+</vector>

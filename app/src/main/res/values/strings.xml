@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">CallSum</string>
+    <string name="channel_summaries">Call summaries</string>
+    <string name="channel_summaries_description">Tells you when a call summary is ready or failed</string>
+    <string name="channel_progress">Processing</string>
+    <string name="channel_progress_description">Shown while a call is being uploaded and analysed</string>
+    <string name="notification_processing">Summarising %1$s…</string>
+    <string name="notification_failed">Couldn\'t summarise %1$s</string>
 </resources>
