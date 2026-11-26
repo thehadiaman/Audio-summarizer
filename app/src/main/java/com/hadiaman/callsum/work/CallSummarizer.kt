@@ -33,10 +33,11 @@ class CallSummarizer @Inject constructor(
     private val clock: Clock,
 ) {
 
-    suspend fun summarize(callId: Long): Pair<CallRecording, CallSummary> {
+    suspend fun summarize(callId: Long, summaryLanguage: String? = null): Pair<CallRecording, CallSummary> {
         val call = calls.getCall(callId) ?: throw RecordingException("This call no longer exists.")
         val apiKey = settings.apiKey() ?: throw GeminiException.MissingApiKey()
         val prefs = settings.current()
+        val language = summaryLanguage ?: prefs.summaryLanguage
         val audio = File(call.localPath)
         if (!audio.exists()) throw RecordingException("The audio file is missing. Import the recording again.")
         val mimeType = AudioFormats.geminiMimeType(call.mimeType, call.localPath)
@@ -47,14 +48,14 @@ class CallSummarizer @Inject constructor(
 
         calls.setStatus(callId, CallStatus.ANALYZING)
         val summary = try {
-            analyzer.analyze(apiKey, prefs.model, remote.uri, mimeType, prefs.summaryLanguage)
+            analyzer.analyze(apiKey, prefs.model, remote.uri, mimeType, language)
         } catch (e: GeminiException) {
             // A reused upload may have been deleted server-side; upload fresh once before giving up.
             if (reused == null || !(e is GeminiException.Request || e is GeminiException.ModelNotFound)) throw e
             calls.setRemoteFile(callId, null)
             remote = upload(callId, apiKey, audio, mimeType, call.displayName)
             calls.setStatus(callId, CallStatus.ANALYZING)
-            analyzer.analyze(apiKey, prefs.model, remote.uri, mimeType, prefs.summaryLanguage)
+            analyzer.analyze(apiKey, prefs.model, remote.uri, mimeType, language)
         }
 
         calls.saveSummary(callId, summary)

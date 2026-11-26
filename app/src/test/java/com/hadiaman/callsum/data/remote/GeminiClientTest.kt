@@ -128,6 +128,18 @@ class GeminiClientTest {
     }
 
     @Test
+    fun `verifyKey makes a cheap authenticated request`() = runTest {
+        server.enqueue(jsonResponse(200, """{"models":[]}"""))
+
+        client.verifyKey("SECRET")
+
+        val request = server.takeRequest()
+        assertThat(request.url.encodedPath).isEqualTo("/v1beta/models")
+        assertThat(request.url.queryParameter("pageSize")).isEqualTo("1")
+        assertThat(request.headers["x-goog-api-key"]).isEqualTo("SECRET")
+    }
+
+    @Test
     fun `file name is derived from its uri`() {
         assertThat(GeminiClient.fileNameFromUri("https://generativelanguage.googleapis.com/v1beta/files/abc-1"))
             .isEqualTo("files/abc-1")

@@ -1,11 +1,15 @@
 <resources>
     <string name="app_name">CallSum</string>
+
+    <!-- Notifications -->
     <string name="channel_summaries">Call summaries</string>
     <string name="channel_summaries_description">Tells you when a call summary is ready or failed</string>
     <string name="channel_progress">Processing</string>
     <string name="channel_progress_description">Shown while a call is being uploaded and analysed</string>
     <string name="notification_processing">Summarising %1$s…</string>
     <string name="notification_failed">Couldn\'t summarise %1$s</string>
+
+    <!-- Import -->
     <plurals name="import_done">
         <item quantity="one">Imported %1$d call</item>
         <item quantity="other">Imported %1$d calls</item>
@@ -14,4 +18,104 @@
     <string name="import_duplicate">Already imported: %1$s</string>
     <string name="import_unsupported">Not an audio file: %1$s</string>
     <string name="import_failed">Couldn\'t import %1$s: %2$s</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="retry">Retry</string>
+    <string name="summarise">Summarise</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+
+    <!-- Call list -->
+    <string name="settings">Settings</string>
+    <string name="import_calls">Import</string>
+    <string name="search_calls">Search names, summaries, transcripts</string>
+    <string name="clear_search">Clear search</string>
+    <string name="no_results">No calls match \"%1$s\"</string>
+    <string name="empty_title">No calls yet</string>
+    <string name="empty_body">Share a call recording to CallSum from your recorder, WhatsApp or Files, import one, or link your recorder folder in Settings.</string>
+    <string name="empty_action">Import a recording</string>
+    <string name="api_key_banner_title">Add your Gemini API key</string>
+    <string name="api_key_banner_body">Summaries need a free key from Google AI Studio.</string>
+    <string name="api_key_banner_action">Open settings</string>
+    <plurals name="action_item_count">
+        <item quantity="one">%1$d action item</item>
+        <item quantity="other">%1$d action items</item>
+    </plurals>
+
+    <!-- Status -->
+    <string name="status_new">Not summarised</string>
+    <string name="status_queued">Queued</string>
+    <string name="status_retrying">Retrying</string>
+    <string name="status_uploading">Uploading</string>
+    <string name="status_analyzing">Analysing</string>
+    <string name="status_failed">Failed</string>
+    <string name="progress_queued">Waiting for a connection…</string>
+    <string name="progress_uploading">Uploading audio to Gemini…</string>
+    <string name="progress_analyzing">Transcribing and summarising…</string>
+    <string name="progress_retrying">Will retry shortly: %1$s</string>
+
+    <!-- Call detail -->
+    <string name="share_summary">Share summary</string>
+    <string name="more_options">More options</string>
+    <string name="summarise_again">Summarise again in…</string>
+    <string name="delete_call">Delete call</string>
+    <string name="delete_call_title">Delete this call?</string>
+    <string name="delete_call_body">The recording, transcript and summary will be removed from this phone.</string>
+    <string name="not_summarised_title">Not summarised yet</string>
+    <string name="not_summarised_body">Send this recording to Gemini for a transcript and summary.</string>
+    <string name="summary_failed">Summary failed</string>
+    <string name="tab_summary">Summary</string>
+    <string name="tab_transcript">Transcript (%1$d)</string>
+    <string name="section_overview">Overview</string>
+    <string name="section_key_points">Key points</string>
+    <string name="section_action_items">Action items</string>
+    <string name="section_participants">Participants</string>
+    <string name="summary_footer">Summarised by %1$s · %2$s</string>
+    <string name="summary_in_language">Summary in %1$s</string>
+    <string name="owner_due">%1$s · %2$s</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="call_not_found">This call was deleted.</string>
+    <string name="sentiment_positive">Positive</string>
+    <string name="sentiment_neutral">Neutral</string>
+    <string name="sentiment_negative">Negative</string>
+    <string name="sentiment_mixed">Mixed</string>
+    <string name="share_key_points">Key points</string>
+    <string name="share_action_items">Action items</string>
+    <string name="share_footer">Summarised with CallSum</string>
+
+    <!-- Settings -->
+    <string name="settings_gemini">Gemini</string>
+    <string name="api_key">API key</string>
+    <string name="api_key_saved">Saved and encrypted on this phone</string>
+    <string name="api_key_missing">Not set</string>
+    <string name="api_key_hint">Paste your API key</string>
+    <string name="api_key_show">Show key</string>
+    <string name="api_key_hide">Hide key</string>
+    <string name="save">Save</string>
+    <string name="remove">Remove</string>
+    <string name="key_checking">Checking key…</string>
+    <string name="key_valid">Key works</string>
+    <string name="key_invalid">%1$s</string>
+    <string name="get_api_key">Get a free API key</string>
+    <string name="model">Model</string>
+    <string name="model_hint">Pick a model or type any Gemini model ID</string>
+    <string name="summary_language">Summary language</string>
+    <string name="summary_language_hint">Transcripts always stay in the language spoken</string>
+    <string name="settings_import">Importing</string>
+    <string name="auto_summarise">Summarise new calls automatically</string>
+    <string name="auto_summarise_hint">Otherwise tap Summarise on each call</string>
+    <string name="recorder_folder">Call recorder folder</string>
+    <string name="recorder_folder_none">Not linked</string>
+    <string name="recorder_folder_hint">Samsung: Recordings/Call · Xiaomi: MIUI/sound_recorder/call_rec. New recordings are imported every 15 minutes.</string>
+    <string name="choose_folder">Choose folder</string>
+    <string name="unlink_folder">Unlink</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="dynamic_color">Use wallpaper colours</string>
+    <string name="settings_privacy">Privacy</string>
+    <string name="privacy_body">Recordings, transcripts and summaries stay on this phone and are excluded from backups. To summarise, audio is sent to Google\'s Gemini API and deleted from Google\'s servers as soon as the summary is saved. On the Gemini API free tier, Google may use submitted content to improve its products. Only record calls with the consent of everyone on the call.</string>
+    <string name="version">CallSum %1$s</string>
 </resources>

@@ -18,8 +18,11 @@ import javax.inject.Singleton
 
 /** Schedules calls for summarisation. Work survives app restarts and waits for a network connection. */
 interface SummaryQueue {
-    /** Queues [callId]; with [replace], restarts it even if it's already queued (used for "re-summarise"). */
-    suspend fun enqueue(callId: Long, replace: Boolean = false)
+    /**
+     * Queues [callId]; with [replace], restarts it even if it's already queued (used for "re-summarise").
+     * [summaryLanguage] overrides the language from Settings for this one run.
+     */
+    suspend fun enqueue(callId: Long, replace: Boolean = false, summaryLanguage: String? = null)
 
     fun cancel(callId: Long)
 }
@@ -32,10 +35,15 @@ class WorkManagerSummaryQueue @Inject constructor(
 
     private val workManager get() = WorkManager.getInstance(context)
 
-    override suspend fun enqueue(callId: Long, replace: Boolean) {
+    override suspend fun enqueue(callId: Long, replace: Boolean, summaryLanguage: String?) {
         calls.setStatus(callId, CallStatus.QUEUED)
         val request = OneTimeWorkRequestBuilder<SummarizeCallWorker>()
-            .setInputData(workDataOf(SummarizeCallWorker.KEY_CALL_ID to callId))
+            .setInputData(
+                workDataOf(
+                    SummarizeCallWorker.KEY_CALL_ID to callId,
+                    SummarizeCallWorker.KEY_LANGUAGE to summaryLanguage,
+                ),
+            )
             .setConstraints(Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build())
             .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
             .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.SECONDS)

@@ -29,7 +29,7 @@ class SummarizeCallWorker @AssistedInject constructor(
     override suspend fun doWork(): Result {
         if (callId < 0) return Result.failure()
         return try {
-            val (_, summary) = summarizer.summarize(callId)
+            val (_, summary) = summarizer.summarize(callId, inputData.getString(KEY_LANGUAGE))
             notifier.summaryReady(callId, summary)
             Result.success()
         } catch (e: CancellationException) {
@@ -62,6 +62,7 @@ class SummarizeCallWorker @AssistedInject constructor(
 
     companion object {
         const val KEY_CALL_ID = "call_id"
+        const val KEY_LANGUAGE = "summary_language"
         const val MAX_ATTEMPTS = 5
     }
 }

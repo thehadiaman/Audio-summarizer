@@ -82,6 +82,16 @@ class GeminiClient @Inject constructor(
         runCatching { execute(request) { } }
     }
 
+    /** Cheap authenticated call used to check an API key when it's saved. */
+    suspend fun verifyKey(apiKey: String) {
+        val request = Request.Builder()
+            .url(baseUrl.newBuilder().addPathSegments("v1beta/models").addQueryParameter("pageSize", "1").build())
+            .header(API_KEY_HEADER, apiKey)
+            .get()
+            .build()
+        execute(request) { }
+    }
+
     /** Audio files are usually ACTIVE immediately, but the API allows a PROCESSING phase. */
     suspend fun awaitActive(
         apiKey: String,
