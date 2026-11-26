@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.CallSum" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <style name="Theme.CallSum.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background_light</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/brand_teal</item>
+        <item name="postSplashScreenTheme">@style/Theme.CallSum</item>
+    </style>
+</resources>
