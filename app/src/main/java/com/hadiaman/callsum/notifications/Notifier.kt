@@ -26,7 +26,6 @@ class Notifier @Inject constructor(
     private val manager = NotificationManagerCompat.from(context)
 
     fun createChannels() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val summaries = NotificationChannel(
             CHANNEL_SUMMARIES,
             context.getString(R.string.channel_summaries),

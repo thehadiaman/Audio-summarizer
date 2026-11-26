@@ -147,10 +147,16 @@ class CallImporter @Inject constructor(
         return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
-    private fun durationOf(file: File): Long? = runCatching {
-        MediaMetadataRetriever().use { retriever ->
+    private fun durationOf(file: File): Long? {
+        // MediaMetadataRetriever is only AutoCloseable from API 29, so release it explicitly.
+        val retriever = MediaMetadataRetriever()
+        return try {
             retriever.setDataSource(file.path)
             retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+        } catch (_: RuntimeException) {
+            null
+        } finally {
+            retriever.release()
         }
-    }.getOrNull()
+    }
 }

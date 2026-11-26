@@ -75,7 +75,6 @@
     <string name="section_participants">Participants</string>
     <string name="summary_footer">Summarised by %1$s · %2$s</string>
     <string name="summary_in_language">Summary in %1$s</string>
-    <string name="owner_due">%1$s · %2$s</string>
     <string name="play">Play</string>
     <string name="pause">Pause</string>
     <string name="call_not_found">This call was deleted.</string>
