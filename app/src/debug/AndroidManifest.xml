@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Debug builds only. Protected by DUMP, which only adb shell / system hold:
+         adb shell am broadcast -n com.hadiaman.callsum/.debug.DemoDataReceiver -->
+    <application>
+        <receiver
+            android:name=".debug.DemoDataReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP" />
+    </application>
+</manifest>

@@ -49,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -122,20 +123,23 @@ private fun CallsList(
     val yesterdayLabel = stringResource(R.string.yesterday)
     val groups = remember(state.calls) { groupByDay(state.calls, todayLabel, yesterdayLabel) }
     val showSearch = state.calls.isNotEmpty() || state.query.isNotEmpty()
+    // Nothing to show until the first query returns; composing early would anchor scroll to a placeholder.
+    if (state.loading) return
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = contentPadding,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (!state.hasApiKey && !state.loading) {
-            item(key = "api-key-banner") { ApiKeyBanner(onOpenSettings, Modifier.padding(horizontal = 16.dp)) }
-        }
-        if (showSearch) {
-            item(key = "search") { SearchField(state.query, onQueryChange, Modifier.padding(horizontal = 16.dp)) }
+        // Always-present first item: LazyColumn keeps scroll anchored to it, so new calls appear
+        // below the search field instead of pushing the view around.
+        item(key = "header") {
+            Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                if (!state.hasApiKey) ApiKeyBanner(onOpenSettings)
+                if (showSearch) SearchField(state.query, onQueryChange)
+            }
         }
         when {
-            state.loading -> Unit
             state.calls.isEmpty() && state.query.isEmpty() -> item(key = "empty") {
                 EmptyState(
                     icon = Icons.Rounded.GraphicEq,
@@ -187,7 +191,7 @@ private fun SearchField(query: String, onQueryChange: (String) -> Unit, modifier
         value = query,
         onValueChange = onQueryChange,
         modifier = modifier.fillMaxWidth(),
-        placeholder = { Text(stringResource(R.string.search_calls)) },
+        placeholder = { Text(stringResource(R.string.search_calls), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
         trailingIcon = {
             if (query.isNotEmpty()) {

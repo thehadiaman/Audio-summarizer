@@ -17,8 +17,8 @@ object RecordingNames {
     // Xiaomi / MIUI: "<name>[(<number>)]_yyyyMMddHHmmss"
     private val xiaomi = Regex("""^(.*?)(?:\(([+\d ]+)\))?[ _](\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})$""")
 
-    // Generic: a "yyyy-MM-dd HH-mm[-ss]" style stamp anywhere in the name.
-    private val generic = Regex("""(\d{4})[-.](\d{2})[-.](\d{2})[ _T-]+(\d{2})[-.:h](\d{2})(?:[-.:m](\d{2}))?""")
+    // Generic: a "yyyy-MM-dd HH-mm[-ss]" or "yyyyMMdd_HHmm[ss]" stamp anywhere in the name.
+    private val generic = Regex("""(\d{4})[-.]?(\d{2})[-.]?(\d{2})[ _T-]+(\d{2})[-.:h]?(\d{2})(?:[-.:m]?(\d{2}))?""")
 
     private val prefixes = Regex("""^(call[ _]?recording|recording)[ _-]+""", RegexOption.IGNORE_CASE)
 
@@ -43,12 +43,17 @@ object RecordingNames {
         return Parsed(clean(base).ifEmpty { "Call" }, null)
     }
 
-    private fun clean(raw: String): String =
-        raw.replace('_', ' ')
+    /** Leftovers like "call" or "rec" after the timestamp is removed aren't a useful title. */
+    private val genericWords = setOf("call", "calls", "recording", "record", "rec", "audio", "voice", "sound")
+
+    private fun clean(raw: String): String {
+        val title = raw.replace('_', ' ')
             .replace(Regex("""\s+"""), " ")
             .trim(' ', '-', '.')
             .replace(prefixes, "")
             .trim()
+        return if (title.lowercase() in genericWords) "" else title
+    }
 
     private fun time(year: Int, mo: String, d: String, h: String, mi: String, s: String, zone: ZoneId): Long? =
         runCatching {

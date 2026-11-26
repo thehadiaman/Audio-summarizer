@@ -6,7 +6,9 @@ import com.hadiaman.callsum.domain.model.CallSummary
 import com.hadiaman.callsum.domain.model.Sentiment
 import com.hadiaman.callsum.domain.model.TranscriptLine
 import com.hadiaman.callsum.ui.detail.activeLineIndex
+import androidx.compose.ui.text.style.TextDirection
 import com.hadiaman.callsum.ui.util.Formatters
+import com.hadiaman.callsum.ui.util.dominantTextDirection
 import com.hadiaman.callsum.ui.util.toShareText
 import org.junit.Test
 import java.time.LocalDate
@@ -39,6 +41,14 @@ class FormattersTest {
         assertThat(label(today.minusDays(1))).isEqualTo("Yesterday")
         assertThat(label(LocalDate.of(2026, 11, 23))).isEqualTo("Monday, 23 Nov")
         assertThat(label(LocalDate.of(2025, 3, 1))).isEqualTo("1 Mar 2025")
+    }
+
+    @Test
+    fun `text direction follows the dominant script`() {
+        assertThat(dominantTextDirection("السلام عليكم، معك عمر من مركز الصيانة.")).isEqualTo(TextDirection.Rtl)
+        assertThat(dominantTextDirection("وعليكم السلام. I want to book the 60,000 km service.")).isEqualTo(TextDirection.Ltr)
+        assertThat(dominantTextDirection("ഹലോ മോനേ, സുഖമാണോ?")).isEqualTo(TextDirection.Ltr)
+        assertThat(dominantTextDirection("12:30")).isEqualTo(TextDirection.Ltr)
     }
 
     @Test

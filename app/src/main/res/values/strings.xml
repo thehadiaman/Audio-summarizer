@@ -31,7 +31,7 @@
     <!-- Call list -->
     <string name="settings">Settings</string>
     <string name="import_calls">Import</string>
-    <string name="search_calls">Search names, summaries, transcripts</string>
+    <string name="search_calls">Search calls and transcripts</string>
     <string name="clear_search">Clear search</string>
     <string name="no_results">No calls match \"%1$s\"</string>
     <string name="empty_title">No calls yet</string>

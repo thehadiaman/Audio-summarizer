@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.hadiaman.callsum.R
@@ -36,6 +37,7 @@ import com.hadiaman.callsum.domain.model.CallSummary
 import com.hadiaman.callsum.domain.model.Sentiment
 import com.hadiaman.callsum.domain.model.TranscriptLine
 import com.hadiaman.callsum.ui.util.Formatters
+import com.hadiaman.callsum.ui.util.dominantTextDirection
 
 private val ContentPadding = Modifier.padding(horizontal = 20.dp)
 
@@ -44,8 +46,8 @@ fun LazyListScope.summaryItems(summary: CallSummary) {
         SelectionContainer {
             Text(
                 summary.title,
-                style = MaterialTheme.typography.headlineSmall,
-                modifier = ContentPadding.padding(top = 16.dp),
+                style = MaterialTheme.typography.headlineSmall.withDirectionOf(summary.title),
+                modifier = ContentPadding.fillMaxWidth().padding(top = 16.dp),
             )
         }
     }
@@ -63,7 +65,13 @@ fun LazyListScope.summaryItems(summary: CallSummary) {
     }
     if (summary.overview.isNotBlank()) {
         section("overview", R.string.section_overview) {
-            SelectionContainer { Text(summary.overview, style = MaterialTheme.typography.bodyLarge) }
+            SelectionContainer {
+                Text(
+                    summary.overview,
+                    style = MaterialTheme.typography.bodyLarge.withDirectionOf(summary.overview),
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
         }
     }
     if (summary.keyPoints.isNotEmpty()) {
@@ -73,7 +81,11 @@ fun LazyListScope.summaryItems(summary: CallSummary) {
                     summary.keyPoints.forEach { point ->
                         Row {
                             Text("•", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.primary)
-                            Text(point, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 10.dp))
+                            Text(
+                                point,
+                                style = MaterialTheme.typography.bodyLarge.withDirectionOf(point),
+                                modifier = Modifier.fillMaxWidth().padding(start = 10.dp),
+                            )
                         }
                     }
                 }
@@ -163,12 +175,19 @@ private fun TranscriptRow(line: TranscriptLine, speakerIndex: Int, active: Boole
                     Text(it, style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                 }
             }
-            SelectionContainer {
-                Text(line.text, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp, top = 2.dp))
+            SelectionContainer(Modifier.fillMaxWidth()) {
+                // Full width so right-to-left lines align to the right edge.
+                Text(
+                    line.text,
+                    style = MaterialTheme.typography.bodyLarge.withDirectionOf(line.text),
+                    modifier = Modifier.fillMaxWidth().padding(start = 16.dp, top = 2.dp),
+                )
             }
         }
     }
 }
+
+private fun TextStyle.withDirectionOf(text: String) = copy(textDirection = dominantTextDirection(text))
 
 /** Stable colour per speaker: index in order of first appearance. */
 private fun speakerIndex(transcript: List<TranscriptLine>, speaker: String): Int =

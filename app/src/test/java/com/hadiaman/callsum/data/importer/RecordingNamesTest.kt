@@ -34,6 +34,14 @@ class RecordingNamesTest {
     }
 
     @Test
+    fun `generic leftovers become a plain Call title`() {
+        assertThat(RecordingNames.parse("call_2026-11-26 10-20.3gp", dubai))
+            .isEqualTo(RecordingNames.Parsed("Call", at(2026, 11, 26, 10, 20)))
+        assertThat(RecordingNames.parse("REC_20261126_102030.m4a", dubai))
+            .isEqualTo(RecordingNames.Parsed("Call", at(2026, 11, 26, 10, 20, 30)))
+    }
+
+    @Test
     fun `names without a timestamp keep a cleaned title`() {
         assertThat(RecordingNames.parse("PTT-voice_note.ogg", dubai))
             .isEqualTo(RecordingNames.Parsed("PTT-voice note", null))

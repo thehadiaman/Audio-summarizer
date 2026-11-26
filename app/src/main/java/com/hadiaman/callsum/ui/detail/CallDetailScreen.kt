@@ -223,12 +223,22 @@ private fun CallDetailContent(call: CallRecording, onSummarise: () -> Unit) {
         if (summary != null) {
             stickyHeader(key = "tabs") {
                 Column {
+                    val selected = MaterialTheme.colorScheme.primary
+                    val unselected = MaterialTheme.colorScheme.onSurfaceVariant
                     PrimaryTabRow(selectedTabIndex = tab) {
-                        Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.tab_summary)) })
+                        Tab(
+                            selected = tab == 0,
+                            onClick = { tab = 0 },
+                            text = { Text(stringResource(R.string.tab_summary)) },
+                            selectedContentColor = selected,
+                            unselectedContentColor = unselected,
+                        )
                         Tab(
                             selected = tab == 1,
                             onClick = { tab = 1 },
                             text = { Text(stringResource(R.string.tab_transcript, summary.transcript.size)) },
+                            selectedContentColor = selected,
+                            unselectedContentColor = unselected,
                         )
                     }
                     HorizontalDivider()
