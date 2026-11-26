@@ -1,7 +1,9 @@
 package com.hadiaman.callsum.data.remote
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import okhttp3.Call
 import okhttp3.Callback
@@ -122,13 +124,17 @@ class GeminiClient @Inject constructor(
         return execute(request) { response -> decode<GenerateContentResponse>(response) }
     }
 
-    private suspend fun <T> execute(request: Request, onSuccess: (Response) -> T): T {
+    /**
+     * Main-safe: reading and closing a response touches the socket (e.g. an HTTP/2 RST_STREAM on close),
+     * so everything after the request is sent runs on the IO dispatcher, whoever the caller is.
+     */
+    private suspend fun <T> execute(request: Request, onSuccess: (Response) -> T): T = withContext(Dispatchers.IO) {
         val response = try {
             http.newCall(request).await()
         } catch (e: IOException) {
             throw GeminiException.Network(e)
         }
-        return response.use {
+        response.use {
             if (!it.isSuccessful) throw errorFor(it.code, it.body.string())
             onSuccess(it)
         }
