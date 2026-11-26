@@ -8,6 +8,8 @@ data class AppSettings(
     val autoSummarize: Boolean = true,
     /** Persisted SAF tree URI of the phone's call-recorder folder, if auto-import is enabled. */
     val watchedFolderUri: String? = null,
+    /** When the folder was linked; only recordings newer than this are summarised automatically. */
+    val watchedFolderSince: Long = 0,
     val dynamicColor: Boolean = false,
 )
 

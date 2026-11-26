@@ -40,8 +40,11 @@ interface CallDao {
     @Query("SELECT id FROM calls WHERE content_hash = :hash")
     suspend fun findIdByHash(hash: String): Long?
 
-    @Query("SELECT EXISTS(SELECT 1 FROM calls WHERE source_uri = :uri)")
-    suspend fun existsBySourceUri(uri: String): Boolean
+    @Query("SELECT EXISTS(SELECT 1 FROM seen_sources WHERE uri = :uri)")
+    suspend fun isSourceSeen(uri: String): Boolean
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun markSourceSeen(source: SeenSourceEntity)
 
     /** Returns the new row id, or -1 if a call with the same content hash already exists. */
     @Insert(onConflict = OnConflictStrategy.IGNORE)

@@ -2,6 +2,7 @@ package com.hadiaman.callsum.data.repository
 
 import com.hadiaman.callsum.data.local.CallDao
 import com.hadiaman.callsum.data.local.CallEntity
+import com.hadiaman.callsum.data.local.SeenSourceEntity
 import com.hadiaman.callsum.data.local.escapeForLike
 import com.hadiaman.callsum.data.local.toDomain
 import com.hadiaman.callsum.data.local.toEntity
@@ -47,7 +48,9 @@ interface CallRepository {
     suspend fun getCall(id: Long): CallRecording?
     suspend fun findByHash(hash: String): Long?
     suspend fun addCall(call: NewCall): AddCallResult
+    /** Whether the folder scanner already handled this document (even if its call was later deleted). */
     suspend fun isKnownSource(uri: String): Boolean
+    suspend fun markSourceSeen(uri: String)
     suspend fun setStatus(id: Long, status: CallStatus, error: String? = null)
     suspend fun setDuration(id: Long, durationMs: Long)
 
@@ -99,7 +102,9 @@ class DefaultCallRepository @Inject constructor(
         }
     }
 
-    override suspend fun isKnownSource(uri: String): Boolean = dao.existsBySourceUri(uri)
+    override suspend fun isKnownSource(uri: String): Boolean = dao.isSourceSeen(uri)
+
+    override suspend fun markSourceSeen(uri: String) = dao.markSourceSeen(SeenSourceEntity(uri, clock.millis()))
 
     override suspend fun setStatus(id: Long, status: CallStatus, error: String?) =
         dao.updateStatus(id, status, error)

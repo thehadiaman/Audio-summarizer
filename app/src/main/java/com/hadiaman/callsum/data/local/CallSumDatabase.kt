@@ -5,7 +5,7 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 
 @Database(
-    entities = [CallEntity::class, SummaryEntity::class],
+    entities = [CallEntity::class, SummaryEntity::class, SeenSourceEntity::class],
     version = 1,
     exportSchema = true,
 )

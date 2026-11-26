@@ -6,4 +6,12 @@
     <string name="channel_progress_description">Shown while a call is being uploaded and analysed</string>
     <string name="notification_processing">Summarising %1$s…</string>
     <string name="notification_failed">Couldn\'t summarise %1$s</string>
+    <plurals name="import_done">
+        <item quantity="one">Imported %1$d call</item>
+        <item quantity="other">Imported %1$d calls</item>
+    </plurals>
+    <string name="import_summarising">%1$s — summarising…</string>
+    <string name="import_duplicate">Already imported: %1$s</string>
+    <string name="import_unsupported">Not an audio file: %1$s</string>
+    <string name="import_failed">Couldn\'t import %1$s: %2$s</string>
 </resources>

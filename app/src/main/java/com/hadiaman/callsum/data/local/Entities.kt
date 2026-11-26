@@ -64,6 +64,16 @@ data class SummaryEntity(
     @ColumnInfo(name = "created_at") val createdAt: Long,
 )
 
+/**
+ * Documents the folder scanner has already handled. Kept separately from calls so a call the user
+ * deleted is not imported again on the next scan.
+ */
+@Entity(tableName = "seen_sources")
+data class SeenSourceEntity(
+    @PrimaryKey val uri: String,
+    @ColumnInfo(name = "seen_at") val seenAt: Long,
+)
+
 data class CallWithSummary(
     @Embedded val call: CallEntity,
     @Relation(parentColumn = "id", entityColumn = "call_id")

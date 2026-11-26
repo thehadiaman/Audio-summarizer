@@ -38,7 +38,6 @@ class FakeCallRepository : CallRepository {
         hashes[call.contentHash]?.let { return AddCallResult.Duplicate(it) }
         val id = nextId++
         hashes[call.contentHash] = id
-        call.sourceUri?.let { sources += it }
         update(id) {
             CallRecording(
                 id = id,
@@ -58,6 +57,10 @@ class FakeCallRepository : CallRepository {
     }
 
     override suspend fun isKnownSource(uri: String): Boolean = uri in sources
+
+    override suspend fun markSourceSeen(uri: String) {
+        sources += uri
+    }
 
     override suspend fun setStatus(id: Long, status: CallStatus, error: String?) {
         statusHistory += status

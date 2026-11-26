@@ -4,6 +4,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.hadiaman.callsum.domain.model.AppSettings
 import com.hadiaman.callsum.domain.model.GeminiModels
@@ -29,6 +30,7 @@ class SettingsRepository @Inject constructor(
             summaryLanguage = prefs[Keys.SUMMARY_LANGUAGE] ?: SummaryLanguages.DEFAULT,
             autoSummarize = prefs[Keys.AUTO_SUMMARIZE] ?: true,
             watchedFolderUri = prefs[Keys.WATCHED_FOLDER],
+            watchedFolderSince = prefs[Keys.WATCHED_FOLDER_SINCE] ?: 0,
             dynamicColor = prefs[Keys.DYNAMIC_COLOR] ?: false,
         )
     }
@@ -61,8 +63,16 @@ class SettingsRepository @Inject constructor(
         dataStore.edit { it[Keys.AUTO_SUMMARIZE] = enabled }
     }
 
-    suspend fun setWatchedFolder(uri: String?) {
-        dataStore.edit { if (uri == null) it.remove(Keys.WATCHED_FOLDER) else it[Keys.WATCHED_FOLDER] = uri }
+    suspend fun setWatchedFolder(uri: String?, linkedAt: Long) {
+        dataStore.edit {
+            if (uri == null) {
+                it.remove(Keys.WATCHED_FOLDER)
+                it.remove(Keys.WATCHED_FOLDER_SINCE)
+            } else {
+                it[Keys.WATCHED_FOLDER] = uri
+                it[Keys.WATCHED_FOLDER_SINCE] = linkedAt
+            }
+        }
     }
 
     suspend fun setDynamicColor(enabled: Boolean) {
@@ -75,6 +85,7 @@ class SettingsRepository @Inject constructor(
         val SUMMARY_LANGUAGE = stringPreferencesKey("summary_language")
         val AUTO_SUMMARIZE = booleanPreferencesKey("auto_summarize")
         val WATCHED_FOLDER = stringPreferencesKey("watched_folder_uri")
+        val WATCHED_FOLDER_SINCE = longPreferencesKey("watched_folder_since")
         val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
     }
 }

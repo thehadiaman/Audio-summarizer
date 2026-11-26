@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "b486eb74c116200a55a4b65454e53c23",
+    "identityHash": "2c9d7ebcba038d6145104bff699a2ad7",
     "entities": [
       {
         "tableName": "calls",
@@ -211,11 +211,35 @@
             ]
           }
         ]
+      },
+      {
+        "tableName": "seen_sources",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`uri` TEXT NOT NULL, `seen_at` INTEGER NOT NULL, PRIMARY KEY(`uri`))",
+        "fields": [
+          {
+            "fieldPath": "uri",
+            "columnName": "uri",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seenAt",
+            "columnName": "seen_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "uri"
+          ]
+        }
       }
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'b486eb74c116200a55a4b65454e53c23')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '2c9d7ebcba038d6145104bff699a2ad7')"
     ]
   }
 }
