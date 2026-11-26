@@ -3,6 +3,7 @@
 
     <!-- Call recordings and the API key are private: no cloud backup, no device-to-device transfer. -->
     <application
+        android:name=".CallSumApp"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
