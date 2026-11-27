@@ -6,6 +6,7 @@ CallSum takes the recordings your phone already makes and turns each call into a
 original language, a short summary, key points and action items. Speech recognition and
 summarisation both come from a single request to Google's Gemini API.
 
+[![CI](https://github.com/thehadiaman/Audio-summarizer/actions/workflows/ci.yml/badge.svg)](https://github.com/thehadiaman/Audio-summarizer/actions/workflows/ci.yml)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4-7F52FF?logo=kotlin&logoColor=white)
 ![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)
 ![Min SDK](https://img.shields.io/badge/minSdk-26-3DDC84?logo=android&logoColor=white)
