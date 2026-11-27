@@ -1,0 +1,4 @@
+<resources>
+    <string name="probe_label">CallSum call-audio probe (debug)</string>
+    <string name="probe_description">Debug build only. During a phone call, records a few seconds from each audio source to check which ones capture the call.</string>
+</resources>
